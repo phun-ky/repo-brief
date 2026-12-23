@@ -56,8 +56,8 @@ Please don't open a public issue for a security problem.
    and may ask you for details.
 3. **Fix:** a fix is developed in a private GitHub security advisory and
    released as a new version. A fix to a workflow takes effect when it is
-   merged to `main` and needs nothing from users. The aim is a fix within 30 days for serious
-   issues.
+   merged to `main` and needs nothing from users. The aim is a fix within 30
+   days for serious issues.
 4. **Disclosure:** the advisory is published when the fix is released, with a
    CVE where one applies. Please keep the issue private until then.
 5. **Credit:** reporters are credited in the advisory and the release notes,
