@@ -1,5 +1,5 @@
 {
-  "name": "repo-brief",
+      "name": "repo-brief",
   "description": "The repo-brief plugin: modernise, harden and maintain JavaScript and TypeScript repositories.",
   "owner": {
     "name": "phun-ky",
