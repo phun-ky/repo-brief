@@ -45,6 +45,11 @@ recommended defaults are listed first. Change them to suit your project.
 Copy `skills/repo-brief/` into a repository as `.claude/skills/repo-brief/` and
 commit it. That copy won't get updates.
 
+The skill follows the open [Agent Skills](https://agentskills.io) format, so
+other coding agents can read it too. For OpenAI Codex, Gemini CLI and GitHub
+Copilot, copy it to `.agents/skills/repo-brief/` instead. The folder comes from
+their documentation; the skill isn't tested in those tools yet.
+
 ## Layout
 
 - `skills/repo-brief/SKILL.md`: owner settings, repository triage, working
