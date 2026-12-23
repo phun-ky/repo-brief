@@ -1,0 +1,46 @@
+name: Checks
+
+on:
+  # Every pull request, with no path filter: check is a required check, and a
+  # PR it skipped could never merge
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The version step reads the release tags
+      # Claude Code only offers an update when plugin.json's version goes up,
+      # and it installs from main, so main's version counts as released
+      - name: Check the plugin version is bumped
+        if: github.event_name == 'pull_request'
+        run: |
+          # HEAD is the PR merged into main; HEAD^1 is that main
+          if git diff --quiet HEAD^1 HEAD -- skills .claude-plugin/plugin.json; then
+            echo "No change to skills/ or plugin.json"
+            exit 0
+          fi
+          version=$(jq -r .version .claude-plugin/plugin.json)
+          if ! [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=.claude-plugin/plugin.json::version must be MAJOR.MINOR.PATCH with no v (it is $version)"
+            exit 1
+          fi
+          main=$(git show HEAD^1:.claude-plugin/plugin.json | jq -r .version)
+          tag=$(git tag --list '[0-9]*' --sort=-v:refname | head -n 1)
+          for floor in "$main" $tag; do
+            if [ "$version" = "$floor" ] || [ "$(printf '%s\n' "$floor" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+              echo "::error file=.claude-plugin/plugin.json::This PR changes skills/ or plugin.json, so raise version above main's $main and the last release tag ${tag:-(none)} (it is $version)"
+              exit 1
+            fi
+          done
+          echo "Version $version is above main's $main and the last release tag ${tag:-(none)}"
