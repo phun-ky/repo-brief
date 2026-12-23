@@ -1,6 +1,6 @@
 {
   "name": "repo-brief",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "Modernise, harden and maintain a JavaScript or TypeScript repository to a high, verifiable standard: audit, fixes, CI, releases, packaging, docs, websites, services and infrastructure.",
   "author": { "name": "phun-ky", "url": "https://github.com/phun-ky" },
   "homepage": "https://github.com/phun-ky/repo-brief",

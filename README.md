@@ -52,6 +52,32 @@ commit it. That copy won't get updates.
 - `skills/repo-brief/references/`: one file per repository type or topic, read
   only when it applies.
 
+## Releases
+
+Claude Code offers an update only when `.claude-plugin/plugin.json`'s
+`version` goes up, and it installs from `main`. A change to `skills/` merged
+without a bump reaches new installs, but existing users never get it. So every
+pull request that changes the plugin is a release.
+
+1. In the pull request that changes `skills/` or `plugin.json`, raise
+   `version` in `plugin.json` (semver: patch for fixes, minor for new guidance,
+   major for changes that break how the skill is used), and add the release to
+   [CHANGELOG.md](CHANGELOG.md). The `check` workflow fails if the version is
+   not above both `main`'s and the last release tag.
+2. Right after the merge, tag the merge commit with the version, no `v`:
+
+   ```sh
+   git switch main && git pull
+   git tag -a 1.1.0 -m 1.1.0
+   git push origin 1.1.0
+   ```
+
+3. Create the GitHub release from the tag, with the changelog entry as notes:
+
+   ```sh
+   gh release create 1.1.0 --title 1.1.0 --notes-file <notes>
+   ```
+
 ## Licence
 
 MIT
