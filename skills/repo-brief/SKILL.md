@@ -1,15 +1,15 @@
 ---
 name: repo-brief
-description: Modernise, harden and maintain a JavaScript or TypeScript repository (npm package, monorepo, docs site, VS Code extension, website or containerised service) to a high, verifiable standard. Covers the read-only audit, fixes, CI, releases and trusted publishing, packaging and pack checks, tests, docs, OpenSSF, website quality, service rollouts and infrastructure changes. Use when asked to audit, modernise, clean up, harden or maintain a repo, set up or fix CI and releases, prepare a 1.0, or bring a repo up to standard.
+description: Modernise, harden and maintain a JavaScript or TypeScript repository (npm package, monorepo, docs site, VS Code extension, Claude Code plugin, website or containerised service) to a high, verifiable standard. Covers the read-only audit, fixes, CI, releases and trusted publishing, packaging and pack checks, tests, docs, OpenSSF, website quality, service rollouts and infrastructure changes. Use when asked to audit, modernise, clean up, harden or maintain a repo, set up or fix CI and releases, prepare a 1.0, or bring a repo up to standard.
 ---
 # Brief: modernise, harden and maintain a repository
 
 A working brief for an AI coding agent (or a person) bringing a JavaScript or
 TypeScript repository up to a high, verifiable standard: npm packages (single or
-monorepo), packages with a documentation site, VS Code extensions, and websites.
-It collects practices and lessons from taking several real repositories through
-this process: what to check, what to change, in what order, and what tends to go
-wrong.
+monorepo), packages with a documentation site, VS Code extensions, Claude Code
+plugins, and websites. It collects practices and lessons from taking several
+real repositories through this process: what to check, what to change, in what
+order, and what tends to go wrong.
 
 **Verify everything here against the repository and the current upstream
 versions before acting.** Tool versions, defaults and APIs drift; facts marked
@@ -38,6 +38,7 @@ Read only what applies, when you reach it. Step 1 decides which.
 | [references/website.md](references/website.md) | A deployed website, a docs site or UI demo, or any visual change |
 | [references/service.md](references/service.md) | A server, API or worker deployed as an image |
 | [references/infrastructure.md](references/infrastructure.md) | Terraform, OpenTofu, CDK, Helm, Kubernetes manifests, cloud changes |
+| [references/claude-code-plugin.md](references/claude-code-plugin.md) | A Claude Code plugin or skill (`.claude-plugin/`, `skills/`) |
 | [references/issues-and-labels.md](references/issues-and-labels.md) | Opening issues, labelling |
 
 ## Owner settings
@@ -86,6 +87,14 @@ way; sections without a label apply to all.
 - **Service:** a server, API or worker deployed as a container image (or a built
   archive), not published. See [Service](references/service.md#service); the npm publishing parts
   don't apply. A monorepo can hold services next to packages: apply both.
+- **Claude Code plugin or skill:** Markdown and JSON with
+  `.claude-plugin/plugin.json` (often with `.claude-plugin/marketplace.json`)
+  and `skills/<name>/SKILL.md`, released by git tag and installed through a
+  marketplace, not published to npm. See
+  [Claude Code plugin](references/claude-code-plugin.md#claude-code-plugin); the
+  npm publishing parts don't apply, and the install check replaces the pack
+  check. A plugin that ships code (hook scripts, an MCP server) also gets the
+  build and test parts for that code.
 
 Infrastructure code in the repository (Terraform, OpenTofu, CDK, Helm charts,
 Kubernetes manifests) also follows
@@ -192,6 +201,9 @@ always generated into `docs/` (for example `docs/api`, with
 - For a service: the image builds and starts and answers its health check; after
   a deploy, the smoke test (including the real-credential check) passed in that
   environment, read from the run, not assumed.
+- For a Claude Code plugin: `claude plugin validate .` passes, the version is
+  bumped when the skill changed, and the install check in a throwaway home
+  shows the new version.
 - actionlint and shellcheck clean; schemas validated (Dependabot,
   security-insights, SBOM).
 - The release dry run gives the expected decision.
