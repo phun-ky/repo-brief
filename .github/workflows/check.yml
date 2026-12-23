@@ -19,7 +19,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # The version step reads the release tags
+          # The version step reads the release tags, and the AI attribution step
+          # every commit in the pull request
+          fetch-depth: 0
+          persist-credentials: false # Later steps run packages from npm
+      # Commits made in GitHub's web editor never run the local hook, so CI
+      # runs it over every commit in the pull request
+      - name: Check commit messages for AI attribution
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # On its own line, so a failed rev-list fails the step instead of
+          # checking nothing
+          commits=$(git rev-list "$BASE..$HEAD")
+          status=0
+          for commit in $commits; do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            .githooks/commit-msg "$RUNNER_TEMP/message" || { echo "::error::$commit carries AI attribution"; status=1; }
+          done
+          exit "$status"
       # Claude Code only offers an update when plugin.json's version goes up,
       # and it installs from main, so main's version counts as released
       - name: Check the plugin version is bumped
@@ -44,3 +64,16 @@ jobs:
             fi
           done
           echo "Version $version is above main's $main and the last release tag ${tag:-(none)}"
+      - name: Setup Node.js environment
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      # Tools run through npx at exact versions: there is no package.json
+      - name: Validate the plugin and marketplace manifests
+        run: npx --yes @anthropic-ai/claude-code@2.1.357 plugin validate .
+      - name: Check the format of Markdown and JSON
+        run: npx --yes prettier@3.10.3 --check "**/*.{md,json}"
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.25.0 "**/*.md"
+      - name: Check relative links # Every linked file and heading exists
+        run: node .github/scripts/check-links.mjs
