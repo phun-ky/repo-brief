@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Actions are pinned to commit SHAs; this keeps the pins and their version
+  # comments up to date
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    # Minor and patch updates are grouped into one PR a week. Majors are not,
+    # so each one gets its own PR to test and merge, and one blocked major does
+    # not hold back the others
+    groups:
+      minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+    # Only propose versions published at least two weeks ago: a compromised
+    # release is usually caught within days. Security updates still open at once
+    cooldown:
+      default-days: 14
+    schedule:
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'ci: 🎡 '
+    # One minor-and-patch group plus room for separate majors
+    open-pull-requests-limit: 5
