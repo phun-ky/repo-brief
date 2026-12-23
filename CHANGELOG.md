@@ -6,6 +6,8 @@ Releases of the repo-brief plugin. The version is `version` in
 ## [1.1.2](https://github.com/phun-ky/repo-brief/releases/tag/1.1.2) (2026-12-23)
 
 - An icon for the plugin, `.claude-plugin/icon.png`.
+- A README banner for light and dark themes, and the logo files in
+  `assets/logo/`.
 
 ## [1.1.1](https://github.com/phun-ky/repo-brief/releases/tag/1.1.1) (2026-12-23)
 

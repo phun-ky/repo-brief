@@ -1,5 +1,12 @@
 # repo-brief
 
+<!-- markdownlint-disable MD013 MD033 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/banner-dark.png">
+  <img alt="repo-brief: a page with a commit line that ends in a check mark, with the tagline: audit, fix and maintain JavaScript and TypeScript repos" src="./assets/logo/banner-light.png">
+</picture>
+<!-- markdownlint-enable MD013 MD033 -->
+
 A Claude Code plugin with one skill: a working brief for bringing a JavaScript
 or TypeScript repository up to a high, verifiable standard. It covers npm
 packages (single or monorepo), packages with a docs site, VS Code extensions,
