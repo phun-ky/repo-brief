@@ -9,7 +9,7 @@ infrastructure changes.
 
 ## Install
 
-In Claude Code:
+In Claude Code, run:
 
 ```text
 /plugin marketplace add phun-ky/repo-brief
