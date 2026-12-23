@@ -208,3 +208,4 @@ vulnerability reporting, Dependabot alerts, first publishes, `npm deprecate`,
 hosting settings, OpenSSF registration, GitHub environments and their variables
 and secrets, Marketplace and Open VSX trusted publishing policies, the Open VSX
 namespace claim, cloud roles and other changes waiting on a dry run.
+
