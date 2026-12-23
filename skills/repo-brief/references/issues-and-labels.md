@@ -1,4 +1,4 @@
-## Issues and labels
+# Issues and labels
 
 - **Planned work lives in issues** grouped by milestones, not in TODO files;
   close a milestone when its last issue closes. Issue bodies: the problem, a
@@ -18,4 +18,3 @@
   config from the default branch, so a PR can't show its own config change: test
   the config locally with the labeler's own matching code against the branches
   and files of real PRs.
-

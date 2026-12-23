@@ -1,4 +1,4 @@
-## Private repositories
+# Private repositories
 
 Check the visibility first (`gh repo view <owner>/<repo> --json visibility`) and
 say it in the Step 1 report. A private repository's code and contents must not
@@ -45,4 +45,3 @@ differences:
 - **No Marketplace or Open VSX publish without the owner's decision:** both are
   public. A private extension stays a `.vsix` attached to the private GitHub
   release, or goes to a private marketplace the owner chooses.
-

@@ -1,4 +1,4 @@
-## Monorepo
+# Monorepo
 
 - **Workspaces and builds:** `workspaces` in the root `package.json`; `tsc -b`
   with project references; each package with a published `tsconfig.build.json`
@@ -41,4 +41,3 @@
   `entryPointStrategy: "packages"` (repository settings such as `gitRevision` go
   inside `packageOptions`); package READMEs link to the docs and the root
   README.
-

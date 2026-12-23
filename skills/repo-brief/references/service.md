@@ -1,10 +1,10 @@
-## Service
+# Service
 
 For a server, API or worker deployed as a container image. The npm publishing,
 pack check and `engines` promise don't apply (`"private": true`); the SBOM,
 audit gate, Dependabot, rulesets and the rest do.
 
-### Build once, promote by digest
+## Build once, promote by digest
 
 - **One build per merge** to the default branch, after CI passes: an image
   tagged with the commit SHA in one registry shared by every environment.
@@ -34,7 +34,7 @@ audit gate, Dependabot, rulesets and the rest do.
   recreated repository with the same name can't assume the role. A role that
   trusts every repository in an organisation (`repo:<org>/*`) is a finding.
 
-### The image
+## The image
 
 - **The `.dockerignore` is an allowlist** (`**`, then `!package.json`,
   `!package-lock.json`, `!src/**` and so on), so secrets and local files never
@@ -48,7 +48,7 @@ audit gate, Dependabot, rulesets and the rest do.
 - **Pin the base image** to the LTS line the repository uses; Dependabot's
   `docker` ecosystem proposes updates, majors ignored.
 
-### Rollouts and smoke tests
+## Rollouts and smoke tests
 
 - **A health endpoint** that answers only when the service can serve, and
   start-up work (loading and compressing large documents, warming caches) done
@@ -82,7 +82,7 @@ audit gate, Dependabot, rulesets and the rest do.
 - **A failed smoke test is a failed deploy:** the run fails and says how to roll
   back (deploy the previous digest).
 
-### Runtime behaviour worth checking early
+## Runtime behaviour worth checking early
 
 - **Every outbound call has a timeout.** Measured: the AWS SDK for JavaScript v3
   sets none by default, and its `requestTimeout` only logs a warning unless
@@ -118,7 +118,7 @@ audit gate, Dependabot, rulesets and the rest do.
 - **Deprecations are announced in headers** (`Deprecation`, RFC 9745, and
   `Link: <...>; rel="successor-version"`) on the old paths, with a date.
 
-### Database migrations
+## Database migrations
 
 - Made on the feature branch and reviewed in the PR; CI fails when models and
   migrations disagree.
@@ -128,7 +128,7 @@ audit gate, Dependabot, rulesets and the rest do.
   a later release), so the previous digest keeps working and a rollback is safe.
 - No laptop migrates a shared database.
 
-### Incidents
+## Incidents
 
 - **An incident register outside the blast radius:** one issue per incident in a
   repository of its own (an issue form, labels for severity and status), not a
@@ -141,4 +141,3 @@ audit gate, Dependabot, rulesets and the rest do.
   who; people appear as roles; follow-up actions become issues with an owner and
   a date. Under the GDPR every personal data breach is documented (Art. 33(5)),
   whether it was notified or not.
-

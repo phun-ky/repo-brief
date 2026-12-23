@@ -1,3 +1,5 @@
+# Docs
+
 ## Going to 1.0
 
 - **A 1.0 milestone** with every decision that would be breaking afterwards.
@@ -76,8 +78,8 @@ For a package with a documentation site (for example VitePress with TypeDoc):
   phone, light and dark. Headless Chrome windows can't be narrower than 500 px:
   emulate phones with the DevTools protocol
   (`Emulation.setDeviceMetricsOverride`).
-- The [Website quality](website.md#website-quality) checks apply too, scaled to the site.
-- Apply [Design and brand](website.md#design-and-brand) to visual work here too. Keep
-  navigation, search, API signatures and code examples easy to use; generated
-  API content stays generated.
-
+- The [Website quality](website.md#website-quality) checks apply too, scaled to
+  the site.
+- Apply [Design and brand](website.md#design-and-brand) to visual work here too.
+  Keep navigation, search, API signatures and code examples easy to use;
+  generated API content stays generated.

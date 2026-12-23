@@ -1,3 +1,5 @@
+# Phases
+
 ## Phase 0: audit (read-only)
 
 Report as a table (has, partly, missing), then propose issues and a milestone
@@ -22,8 +24,8 @@ per theme (for example Fixes, Hardening, Release automation, Docs and OpenSSF,
   entry in `dependabot.yml`, or Dependabot can't update those packages. README
   install instructions must point at the registry actually used. A VS Code
   extension publishes to the Marketplace and Open VSX instead (`npm view`
-  returns 404); see [VS Code extension](vscode-extension.md#vs-code-extension) for how to query
-  them.
+  returns 404); see [VS Code extension](vscode-extension.md#vs-code-extension)
+  for how to query them.
 - **Whether the published package works:** download the latest tarball, look
   inside, install it in an empty project, and call it every way a consumer
   would: `import`, `require` (on the oldest Node `engines` allows), old deep
@@ -82,8 +84,9 @@ per theme (for example Fixes, Hardening, Release automation, Docs and OpenSSF,
   it, then move it to a CI secret that the tool reads from the environment.
 - **Visual surfaces, where present:** inventory pages, docs and UI demos, the
   existing brand, components, assets and main user tasks. Capture a local
-  baseline and report design problems under [Design and brand](website.md#design-and-brand).
-  Propose design work separately; the audit does not authorise a redesign.
+  baseline and report design problems under
+  [Design and brand](website.md#design-and-brand). Propose design work
+  separately; the audit does not authorise a redesign.
 - **Generated files:** anything generated and committed (route tables, API
   types, design tokens, docs indexes) has a CI step that regenerates it and
   fails on a difference (`git diff --exit-code`), or a test that does the same.
@@ -123,8 +126,15 @@ release the correction as a fix.
      lockfile, README, LICENSE, release and build config, the release guard, the
      workflow, `scripts/**`.
    - With `workflow_dispatch`, use
-     `if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true`,
+
+     ```yaml
+     if: >-
+       github.event_name == 'workflow_dispatch' ||
+       github.event.pull_request.merged == true
+     ```
+
      or manual runs are always skipped.
+
    - **npm trusted publishing** (OIDC, no long-lived tokens, no `.npmrc` token
      line), which also adds provenance. Then: an
      `npm audit --omit=dev --audit-level=high` gate, a CycloneDX SBOM uploaded
@@ -257,6 +267,7 @@ release the correction as a fix.
     Search the whole history of the default branch for attribution in the
     audit, not only recent commits; report what is there, and leave rewriting
     history to the owner.
+
 13. **Security policy:** private vulnerability reporting on; `SECURITY.md` with
     supported versions, how to report, how reports are handled (with response
     times), security expectations checked against the code (what the software
@@ -266,4 +277,3 @@ release the correction as a fix.
     against the OpenSSF spec's CUE schema
     (`cue vet -d '#SecurityInsights' schema.cue security-insights.yml`). Don't
     claim anything that isn't true yet.
-

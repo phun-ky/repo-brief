@@ -1,4 +1,4 @@
-## Packaging
+# Packaging
 
 - **ES modules first.** Deno, browsers and bundlers all use ES modules, and Node
   22.12 and later can `require()` an ES module, so an ES-module-only package
@@ -29,7 +29,7 @@
   the default branch rejects prerelease versions in `package.json`. A scheduled
   job deletes old prereleases.
 
-### Dependencies are declared, never bundled
+## Dependencies are declared, never bundled
 
 A runtime dependency goes in `dependencies` and stays external in the ES module
 (and any CommonJS) build. Don't inline it and then move it to `devDependencies`:
@@ -41,4 +41,3 @@ ES-module-only dependency fails with `ERR_REQUIRE_ESM` before Node 22.12); fix
 that dependency first. The pack check enforces the rule (no `node_modules` code
 in the module builds, every imported package declared), and the SBOM lists both
 declared and inlined packages.
-

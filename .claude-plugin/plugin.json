@@ -6,5 +6,13 @@
   "homepage": "https://github.com/phun-ky/repo-brief",
   "repository": "https://github.com/phun-ky/repo-brief",
   "license": "MIT",
-  "keywords": ["javascript", "typescript", "npm", "ci", "release", "maintenance", "audit"]
+  "keywords": [
+    "javascript",
+    "typescript",
+    "npm",
+    "ci",
+    "release",
+    "maintenance",
+    "audit"
+  ]
 }
