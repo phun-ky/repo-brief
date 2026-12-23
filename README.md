@@ -7,7 +7,7 @@ websites and containerised services: a read-only audit first, then fixes, CI,
 releases, packaging, tests, docs, OpenSSF, website quality, rollouts and
 infrastructure changes.
 
-## Install
+### Install
 
 In Claude Code:
 
@@ -30,7 +30,7 @@ repository's `.claude/settings.json`:
 }
 ```
 
-## Use
+### Use
 
 Ask Claude to audit, modernise or harden the repository, or run
 `/repo-brief:repo-brief`. It starts with a read-only audit and reports before
