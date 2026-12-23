@@ -3,6 +3,10 @@
 Releases of the repo-brief plugin. The version is `version` in
 `.claude-plugin/plugin.json`; see [Releases](README.md#releases).
 
+## [1.1.2](https://github.com/phun-ky/repo-brief/releases/tag/1.1.2) (2026-12-23)
+
+- An icon for the plugin, `.claude-plugin/icon.png`.
+
 ## [1.1.1](https://github.com/phun-ky/repo-brief/releases/tag/1.1.1) (2026-12-23)
 
 - Markdown cleanup after the split into references (#2): each reference file
