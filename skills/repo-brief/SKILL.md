@@ -27,7 +27,7 @@ Read only what applies, when you reach it. Step 1 decides which.
 
 | File                                                                       | Read when                                                                                  |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [references/phases.md](references/phases.md)                               | Always: Phase 0 audit before any change, Phase 1 fixes, Phase 2 CI and release maintenance |
+| [references/phases.md](references/absent.md)                               | Always: Phase 0 audit before any change, Phase 1 fixes, Phase 2 CI and release maintenance |
 | [references/environment.md](references/environment.md)                     | Before running tools: Node and npm version pitfalls, local setup                           |
 | [references/private-repositories.md](references/private-repositories.md)   | The repository is private                                                                  |
 | [references/single-package.md](references/single-package.md)               | One publishing `package.json`, no workspaces                                               |
