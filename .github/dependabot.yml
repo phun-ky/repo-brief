@@ -19,7 +19,7 @@ updates:
     schedule:
       interval: 'weekly'
     labels:
-      - 'dependencies'
+      - 'mindless: 📦 dependencies'
     commit-message:
       prefix: 'ci: 🎡 '
     # One minor-and-patch group plus room for separate majors
