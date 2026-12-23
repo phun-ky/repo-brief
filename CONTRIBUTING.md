@@ -26,7 +26,7 @@ Pull requests are merged with merge commits, so each commit message counts.
   repository this is), the working agreement, the pull request rules and the
   final checklist. Keep it short: detail goes in a reference file.
 - `skills/repo-brief/references/` has one file per repository type or topic,
-  each starting with a `##` heading. The agent reads a file only when Step 1 or
+  each starting with a `#` heading. The agent reads a file only when Step 1 or
   the reference table says it applies.
 - **A new repository type** needs a bullet in Step 1, a row in the reference
   table and its own file in `references/`.

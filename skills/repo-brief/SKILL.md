@@ -2,6 +2,7 @@
 name: repo-brief
 description: Modernise, harden and maintain a JavaScript or TypeScript repository (npm package, monorepo, docs site, VS Code extension, Claude Code plugin, website or containerised service) to a high, verifiable standard. Covers the read-only audit, fixes, CI, releases and trusted publishing, packaging and pack checks, tests, docs, OpenSSF, website quality, service rollouts and infrastructure changes. Use when asked to audit, modernise, clean up, harden or maintain a repo, set up or fix CI and releases, prepare a 1.0, or bring a repo up to standard.
 ---
+
 # Brief: modernise, harden and maintain a repository
 
 A working brief for an AI coding agent (or a person) bringing a JavaScript or
@@ -24,22 +25,22 @@ owner" is the person you work for.
 
 Read only what applies, when you reach it. Step 1 decides which.
 
-| File | Read when |
-| --- | --- |
-| [references/phases.md](references/phases.md) | Always: Phase 0 audit before any change, Phase 1 fixes, Phase 2 CI and release maintenance |
-| [references/environment.md](references/environment.md) | Before running tools: Node and npm version pitfalls, local setup |
-| [references/private-repositories.md](references/private-repositories.md) | The repository is private |
-| [references/single-package.md](references/single-package.md) | One publishing `package.json`, no workspaces |
-| [references/monorepo.md](references/monorepo.md) | A root `package.json` with `workspaces` |
-| [references/vscode-extension.md](references/vscode-extension.md) | A VS Code extension (`.vsix`) |
-| [references/packaging.md](references/packaging.md) | Anything published: exports, files, dependencies, pack check |
-| [references/tests-and-conventions.md](references/tests-and-conventions.md) | Tests, coverage, code conventions, folder structure |
-| [references/docs.md](references/docs.md) | Going to 1.0, documentation, OpenSSF, docs sites |
-| [references/website.md](references/website.md) | A deployed website, a docs site or UI demo, or any visual change |
-| [references/service.md](references/service.md) | A server, API or worker deployed as an image |
-| [references/infrastructure.md](references/infrastructure.md) | Terraform, OpenTofu, CDK, Helm, Kubernetes manifests, cloud changes |
-| [references/claude-code-plugin.md](references/claude-code-plugin.md) | A Claude Code plugin or skill (`.claude-plugin/`, `skills/`) |
-| [references/issues-and-labels.md](references/issues-and-labels.md) | Opening issues, labelling |
+| File                                                                       | Read when                                                                                  |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [references/phases.md](references/phases.md)                               | Always: Phase 0 audit before any change, Phase 1 fixes, Phase 2 CI and release maintenance |
+| [references/environment.md](references/environment.md)                     | Before running tools: Node and npm version pitfalls, local setup                           |
+| [references/private-repositories.md](references/private-repositories.md)   | The repository is private                                                                  |
+| [references/single-package.md](references/single-package.md)               | One publishing `package.json`, no workspaces                                               |
+| [references/monorepo.md](references/monorepo.md)                           | A root `package.json` with `workspaces`                                                    |
+| [references/vscode-extension.md](references/vscode-extension.md)           | A VS Code extension (`.vsix`)                                                              |
+| [references/packaging.md](references/packaging.md)                         | Anything published: exports, files, dependencies, pack check                               |
+| [references/tests-and-conventions.md](references/tests-and-conventions.md) | Tests, coverage, code conventions, folder structure                                        |
+| [references/docs.md](references/docs.md)                                   | Going to 1.0, documentation, OpenSSF, docs sites                                           |
+| [references/website.md](references/website.md)                             | A deployed website, a docs site or UI demo, or any visual change                           |
+| [references/service.md](references/service.md)                             | A server, API or worker deployed as an image                                               |
+| [references/infrastructure.md](references/infrastructure.md)               | Terraform, OpenTofu, CDK, Helm, Kubernetes manifests, cloud changes                        |
+| [references/claude-code-plugin.md](references/claude-code-plugin.md)       | A Claude Code plugin or skill (`.claude-plugin/`, `skills/`)                               |
+| [references/issues-and-labels.md](references/issues-and-labels.md)         | Opening issues, labelling                                                                  |
 
 ## Owner settings
 
@@ -78,15 +79,18 @@ way; sections without a label apply to all.
 - **Monorepo:** a root `package.json` with `workspaces`, each workspace
   publishing its own package. See [Monorepo](references/monorepo.md#monorepo).
 - **Website:** an app or site that is deployed, not published. See
-  [Website](references/website.md#website); the npm publishing parts don't apply.
+  [Website](references/website.md#website); the npm publishing parts don't
+  apply.
 - **VS Code extension:** a `package.json` with `publisher`, `engines.vscode` and
   `contributes`, packaged as a `.vsix` and published to the Visual Studio
   Marketplace (and Open VSX), not to npm. See
-  [VS Code extension](references/vscode-extension.md#vs-code-extension); the npm publishing parts don't apply,
-  the release guard and the pack check do, adapted.
+  [VS Code extension](references/vscode-extension.md#vs-code-extension); the npm
+  publishing parts don't apply, the release guard and the pack check do,
+  adapted.
 - **Service:** a server, API or worker deployed as a container image (or a built
-  archive), not published. See [Service](references/service.md#service); the npm publishing parts
-  don't apply. A monorepo can hold services next to packages: apply both.
+  archive), not published. See [Service](references/service.md#service); the npm
+  publishing parts don't apply. A monorepo can hold services next to packages:
+  apply both.
 - **Claude Code plugin or skill:** Markdown and JSON with
   `.claude-plugin/plugin.json` (often with `.claude-plugin/marketplace.json`)
   and `skills/<name>/SKILL.md`, released by git tag and installed through a
@@ -101,25 +105,27 @@ Kubernetes manifests) also follows
 [Infrastructure and cloud](references/infrastructure.md#infrastructure-and-cloud).
 
 Also note whether the repository is **public or private**; a private one follows
-[Private repositories](references/private-repositories.md#private-repositories) on top of everything else.
+[Private repositories](references/private-repositories.md#private-repositories)
+on top of everything else.
 
-A package with a documentation site is a package plus [Docs sites](references/docs.md#docs-sites).
-A config package with no build (a shared lint config, for example) skips the
-build and coverage parts; its pack check installs the packed package and runs it
-on fixtures instead.
+A package with a documentation site is a package plus
+[Docs sites](references/docs.md#docs-sites). A config package with no build (a
+shared lint config, for example) skips the build and coverage parts; its pack
+check installs the packed package and runs it on fixtures instead.
 
 **API documentation (packages and monorepos):** ask the owner, as a
 multiple-choice question, whether the API documentation lives inline in
 `README.md` or on a VitePress site with TypeDoc deployed to GitHub Pages (see
-[Docs sites](references/docs.md#docs-sites)). Whichever they choose, TypeDoc's Markdown output is
-always generated into `docs/` (for example `docs/api`, with
+[Docs sites](references/docs.md#docs-sites)). Whichever they choose, TypeDoc's
+Markdown output is always generated into `docs/` (for example `docs/api`, with
 `typedoc-plugin-markdown`), committed, and checked in CI
 (`typedoc --emit none --treatWarningsAsErrors`).
 
 ## Working agreement
 
-- **Start with a read-only audit** ([Phase 0](references/phases.md#phase-0-audit-read-only)) and
-  report before changing anything. Wait for the owner's go.
+- **Start with a read-only audit**
+  ([Phase 0](references/phases.md#phase-0-audit-read-only)) and report before
+  changing anything. Wait for the owner's go.
 - **Fixes first:** anything broken that users hit gets a `fix/...` branch and a
   release before maintenance work; security fixes before everything. Planned
   work gets an issue and a branch per issue or coherent change, from an
@@ -211,8 +217,10 @@ always generated into `docs/` (for example `docs/api`, with
 - Every commit's diff went through `/code-review` before it was committed, and
   the skipped findings are listed with why.
 - For visual changes, the approved direction is implemented and the
-  [design evidence](references/website.md#design-and-brand) is included, alongside the applicable
-  [Website quality](references/website.md#website-quality) results, also for docs sites and UI demos.
+  [design evidence](references/website.md#design-and-brand) is included,
+  alongside the applicable
+  [Website quality](references/website.md#website-quality) results, also for
+  docs sites and UI demos.
 
 Report what changed, what differed from this brief, and what the owner needs to
 do by hand: trusted publishing settings, secrets, rulesets, the DCO app, private

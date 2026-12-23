@@ -1,4 +1,4 @@
-## Claude Code plugin
+# Claude Code plugin
 
 For a Claude Code plugin or skill, released by git tag and installed through
 a marketplace. When it is only Markdown and JSON, the npm parts (trusted

@@ -1,4 +1,4 @@
-## VS Code extension
+# VS Code extension
 
 For an extension packaged as a `.vsix` and published to the Visual Studio
 Marketplace and Open VSX (which VSCodium, Cursor, Gitpod and Theia install
@@ -96,4 +96,3 @@ dependency handling with the owner.
 - **Verify a release:** download the new version from the Marketplace, run the
   pack check on it, compare the contributed files with the tag, and check the
   tag and the `.vsix` on the GitHub release. Then Open VSX, once enabled.
-

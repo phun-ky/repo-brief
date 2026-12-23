@@ -1,9 +1,9 @@
-## Website
+# Website
 
 For an app or site that is deployed, not published. The npm publishing, pack
 check, `engines` and SBOM parts don't apply; everything else does, adapted.
 
-### Analysis
+## Analysis
 
 Start with an inventory: framework and build, hosting and deploy, any backend
 and its secrets, tests, CI, docs, security files, labels, issues and milestones;
@@ -14,7 +14,7 @@ later design work is measured against them. Check that `package.json` metadata
 (`name`, `repository`, `homepage`) and the repository description point at the
 real repository and site.
 
-### Releases and deploys
+## Releases and deploys
 
 - **Decide the release model with the owner** (deploy on merge, or versioned).
 - **Deploy from CI only,** after the checks pass (a deploy job that `needs`
@@ -36,7 +36,7 @@ real repository and site.
   redirect: prerender static routes, and serve the app itself as the 404 page
   (with `noindex`) for dynamic ones.
 
-### Secrets and backend
+## Secrets and backend
 
 - Nothing secret in the repository or the client bundle.
 - A key that must ship to the browser (such as a Supabase anon key) is safe only
@@ -50,7 +50,7 @@ real repository and site.
 - Server functions validate input, restrict CORS to the site, and don't return
   raw database errors.
 
-### Website quality
+## Website quality
 
 Make each check a script that runs in CI. Loop over the router's route table so
 a new page is checked automatically; mark known failures as expected failures
@@ -102,7 +102,7 @@ fixed.
   after screenshots for each, and the owner deciding per change. The review also
   lists what was looked at and left as it is, and why.
 
-### Languages
+## Languages
 
 For a site or app in more than one language.
 
@@ -136,7 +136,7 @@ For a site or app in more than one language.
   tool's tokens are CI secrets: a read token for pulling, a write token for
   pushing the source.
 
-### Design and brand
+## Design and brand
 
 Use this design workflow for websites, docs sites and browser UI demos. It
 adapts the subject-led direction and screenshot critique from Taste Skill
@@ -203,7 +203,7 @@ its presets. Do not install tools or add dependencies just to follow a preset.
   social card), with PNGs rendered from the SVGs by a script and reduced to
   palette PNGs (that took one set from 1.2 MB to 80 kB).
 
-### Code quality
+## Code quality
 
 - TypeScript strict, ES modules, a modern target agreed with the owner against
   the supported browsers.
@@ -212,4 +212,3 @@ its presets. Do not install tools or add dependencies just to follow a preset.
 - Zero lint warnings, and the formatter checked in CI.
 - An assurance case (threat model, trust boundaries) if the site handles user
   data. OpenSSF criteria that don't apply to a website are N/A with a reason.
-

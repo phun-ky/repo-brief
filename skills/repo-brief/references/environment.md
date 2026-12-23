@@ -1,4 +1,4 @@
-## Environment and tooling lessons
+# Environment and tooling lessons
 
 - **Test on the Node version CI uses,** not only your local one. Keep a binary
   of the CI version (and of the oldest version `engines` allows) in a scratch
@@ -61,4 +61,3 @@
   (GitHub's guard against loops), so a bot's pull request opened that way never
   gets its checks, and a required check blocks it. Push and open such pull
   requests with a GitHub App's installation token.
-

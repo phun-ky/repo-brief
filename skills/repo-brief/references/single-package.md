@@ -1,4 +1,4 @@
-## Single package
+# Single package
 
 - **Release guard.** Changelog-driven release tools count every commit, so a
   devDependency bump or a fix that only touches a workflow publishes an
@@ -44,4 +44,3 @@
   and one `tsconfig.json` for typechecking with tests (`noEmit`, sources and
   tests included). TypeScript 6 no longer loads `@types/*` automatically: set
   `"types": ["node"]` where tests need it.
-

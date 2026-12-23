@@ -1,12 +1,14 @@
+# Tests and code conventions
+
 ## Tests
 
 - **A fast test runner** (for TypeScript, for example `node:test` with Node's
   own globs, quoted; directly on Node's type stripping where the code is
   erasable-only, see
-  [Environment and tooling lessons](environment.md#environment-and-tooling-lessons), otherwise
-  through tsx). No DOM shim unless a test needs one. Tests are required for
-  features; a bug fix comes with a test that fails without it; for packaging and
-  release bugs, that test is a CI check.
+  [Environment and tooling lessons](environment.md#environment-and-tooling-lessons),
+  otherwise through tsx). No DOM shim unless a test needs one. Tests are
+  required for features; a bug fix comes with a test that fails without it; for
+  packaging and release bugs, that test is a CI check.
 - **Coverage thresholds in CI,** of the shipped source only, with source maps so
   lines map to the TypeScript. A sensible target is 99% lines, 100% functions,
   95% branches; a repository below it enforces its current measured floor now
@@ -90,4 +92,3 @@ of an unrelated change.
   - `__tests__`: the tests, next to the code they test (the test globs and the
     release guard expect `src/**/__tests__/**`);
   - views: larger, replaceable parts of a page.
-

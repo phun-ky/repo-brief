@@ -1,0 +1,6 @@
+{
+  "config": {
+    // Prettier aligns table columns, so table rows can't be wrapped to 80.
+    "MD013": { "tables": false },
+  },
+}

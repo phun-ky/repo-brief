@@ -22,7 +22,9 @@ repository's `.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "repo-brief": { "source": { "source": "github", "repo": "phun-ky/repo-brief" } }
+    "repo-brief": {
+      "source": { "source": "github", "repo": "phun-ky/repo-brief" }
+    }
   },
   "enabledPlugins": { "repo-brief@repo-brief": true }
 }
