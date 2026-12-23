@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#14342b"/>
+  <!-- the brief: a page with a folded corner -->
+  <path d="M252 152h360l180 180v500a40 40 0 0 1-40 40H252a40 40 0 0 1-40-40V192a40 40 0 0 1 40-40z" fill="#f6f1e4"/>
+  <path d="M612 152l180 180H652a40 40 0 0 1-40-40z" fill="#c9bf9f"/>
+  <!-- the repository: a commit line that ends in a check -->
+  <path d="M352 340v330" stroke="#14342b" stroke-width="36"/>
+  <circle cx="352" cy="340" r="50" fill="#14342b"/>
+  <circle cx="352" cy="510" r="50" fill="#14342b"/>
+  <path d="M462 340h90M462 510h220" stroke="#14342b" stroke-width="48" stroke-linecap="round"/>
+  <circle cx="352" cy="700" r="92" fill="#e4572e"/>
+  <path d="M308 702l32 32 58-64" fill="none" stroke="#f6f1e4" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 700h182" stroke="#e4572e" stroke-width="48" stroke-linecap="round"/>
+</svg>
