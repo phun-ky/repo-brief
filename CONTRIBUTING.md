@@ -62,17 +62,10 @@ every skill and reference file.
 
 ## Releases
 
-Claude Code detects plugin updates from the `version` in
-`.claude-plugin/plugin.json`. A change merged without a bump reaches new
-installs, but existing users never get it.
-
-1. In the pull request that changes `skills/` or `.claude-plugin/`, bump
-   `plugin.json`'s version: patch for wording fixes, minor for new guidance, a
-   new type or section, major when the skill's name, invocation or settings
-   change incompatibly. Changes to the README or this file need no bump.
-2. After the merge, the maintainer tags the merge commit with the version, with
-   no `v` (`1.1.0`), and pushes the tag.
-3. The maintainer creates the GitHub release from the tag, with notes listing
-   the changes.
-4. The install check above, run with `phun-ky/repo-brief` instead of the path,
-   shows the new version.
+Every pull request that changes `skills/` or `.claude-plugin/` is a release:
+raise `version` in `.claude-plugin/plugin.json` (patch for wording fixes, minor
+for new guidance, a new type or section, major when the skill's name,
+invocation or settings change incompatibly) and add the release to
+[CHANGELOG.md](CHANGELOG.md) in the same pull request. The `check` workflow
+fails without the bump. Changes to the README or this file need no bump. The
+maintainer tags and releases as described in [Releases](README.md#releases).
