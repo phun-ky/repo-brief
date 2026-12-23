@@ -1,0 +1,15 @@
+{
+  "name": "repo-brief",
+  "description": "The repo-brief plugin: modernise, harden and maintain JavaScript and TypeScript repositories.",
+  "owner": {
+    "name": "phun-ky",
+    "url": "https://github.com/phun-ky"
+  },
+  "plugins": [
+    {
+      "name": "repo-brief",
+      "source": "./",
+      "description": "Modernise, harden and maintain a JavaScript or TypeScript repository to a high, verifiable standard."
+    }
+  ]
+}
